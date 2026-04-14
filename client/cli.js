@@ -24,8 +24,10 @@ async function checkServerHealth() {
 }
 
 async function sendMessage(message) {
+  console.log("message called");
+  
   try {
-    const response = await api.post('/api/messages', { message });
+    const response = await api.post('/message', { message });
     console.log(chalk.green('\n✓ Message sent!'));
     console.log(chalk.dim('Response:'), response.data);
     return true;

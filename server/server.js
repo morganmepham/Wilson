@@ -30,14 +30,16 @@ app.listen(PORT, () => {
 
 
 app.post('/message', (req, res) => {
-  const { message } = req.body;
+  const { message, useWebSearch } = req.body;
   console.log(message);
+  console.log("useWeb ", useWebSearch);
   
-  callOllama({ prompt: message })
+  
+  callOllama({ prompt: message, useWebSearch: useWebSearch || false })
     .then(response => {
       res.json({ response });
     })
     .catch(error => {
-      res.status(500).json({ error: 'Failed to get response from Ollama' });
+      res.status(500).json({ error: 'Failed to get response from Ollama', msg: error });
     });
 });
